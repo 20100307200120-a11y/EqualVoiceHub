@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EqualVoice</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, hsl(263, 88%, 74%), #8faef0);
+      color: white;
+      min-height: 100vh;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      background: rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(6px);
+      padding: 15px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      z-index: 1000;
+    }
+
+    nav h1 {
+      display: inline-block;
+      margin-right: 20px;
+      font-size: 28px;
+    }
+
+    nav button {
+      background: none;
+      border: none;
+      color: white;
+      margin: 5px 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+      position: relative;
+    }
+
+    nav button:hover {
+      color: #f9a8d4;
+    }
+
+    nav button::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background: #f9a8d4;
+      border-radius: 2px;
+      transition: width 0.3s ease;
+    }
+
+    nav button:hover::after {
+      width: 100%;
+    }
+
+    .page {
+      display: none;
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 30px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      line-height: 1.8;
+      animation: fadeIn 0.6s;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    h2 {
+      margin-bottom: 15px;
+      font-size: 36px;
+    }
+
+    p {
+      font-size: 18px;
+      margin-bottom: 15px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 20px;
+    }
+
+    .hero .icon {
+      font-size: 48px;
+      font-weight: bold;
+      margin-bottom: 20px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .donate-button,
+    .email {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 30px;
+      background: #ec4899;
+      color: white;
+      text-decoration: none;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .donate-button:hover,
+    .email:hover {
+      transform: scale(1.05);
+      background: #f472b6;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0 16px 0;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+    }
+
+    textarea {
+      resize: none;
+      height: 150px;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 20px;
+      border-radius: 15px;
+      word-wrap: break-word;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <h1>EqualVoice</h1>
+
+    <button onclick="showPage('home')">Home</button>
+    <button onclick="showPage('learn')">Learn More</button>
+    <button onclick="showPage('stories')">Stories</button>
+    <button onclick="showPage('resources')">Resources</button>
+    <button onclick="showPage('donate')">Donate</button>
+    <button onclick="showPage('about')">About</button>
+    <button onclick="showPage('contact')">Contact</button>
+  </nav>
+
+  <div id="home" class="page active">
+    <div class="hero">
+
+      <div class="icon">EqualVoice</div>
+
+      <h2>Every Girl Deserves Equal Rights</h2>
+
+      <p>
+        EqualVoice is a website I made to spread awareness about gender equality.
+        In some countries, women and girls are not allowed to go to school,
+        work, or make important choices about their own lives.
+      </p>
+
+      <iframe
+        src="https://assets.pinterest.com/ext/embed.html?id=224546731417607751"
+        height="445"
+        width="345"
+        frameborder="0"
+        scrolling="no">
+      </iframe>
+
+    </div>
+  </div>
+
+  <div id="learn" class="page">
+
+    <h2>Learn More</h2>
+
+    <p>
+      I made this website because I believe everyone should have the same rights and opportunity to do the things others can.
+      Girls should be able to study, work, and follow their dreams.
+    </p>
+
+    <p>
+      In Afghanistan, many girls have faced restrictions on going to school and continuing their studies to pursue their dreams, as well as women having to face struggles like limits on work and public life.
+    </p>
+
+    <p>
+      This website is meant to help people understand why gender equality is important socially and globally.
+    </p>
+
+  </div>
+
+  <div id="stories" class="page">
+
+    <h2>Stories</h2>
+
+    <div class="cards" id="stories-container">
+
+      <div class="card">
+        <h3>Education</h3>
+        <p>Girls around the world continue to fight for the chance to learn.</p>
+      </div>
+
+      <div class="card">
+        <h3>Courage</h3>
+        <p>Women speak up for fairness and equal opportunities.</p>
+      </div>
+
+      <div class="card">
+        <h3>Support</h3>
+        <p>People everywhere can help raise awareness and support change.</p>
+      </div>
+
+    </div>
+
+    <button class="donate-button" onclick="showPage('sharestory')">
+      Share Story
+    </button>
+
+  </div>
+
+  <div id="sharestory" class="page">
+
+    <h2>Share Your Story</h2>
+
+    <p>
+      Share your experiences, thoughts, or messages about equality,
+      education, and women's rights.
+    </p>
+
+    <label for="story-name">Your Name</label>
+
+    <input
+      type="text"
+      id="story-name"
+      placeholder="Enter your name">
+
+    <label for="story-text">Your Story</label>
+
+    <textarea
+      id="story-text"
+      placeholder="Write your story here..."></textarea>
+
+    <button class="donate-button" onclick="submitStory()">
+      Submit Story
+    </button>
+
+    <p id="story-message" style="margin-top:15px;"></p>
+
+  </div>
+
+  <div id="resources" class="page">
+
+    <h2>Resources</h2>
+
+    <p>• Articles about girls' education</p>
+    <p>• Videos about gender equality</p>
+    <p>• TikTok videos about women's rights and education</p>
+    <p>• YouTube documentaries and interviews</p>
+
+  </div>
+
+  <div id="donate" class="page">
+
+    <h2>Donate</h2>
+
+    <p>
+      Donations can help support girls' education and women's rights around the world.
+    </p>
+
+    <label for="amount">Amount to Donate</label>
+
+    <input
+      type="number"
+      id="amount"
+      placeholder="Enter amount">
+
+    <label for="currency">Choose Currency</label>
+
+    <select id="currency">
+      <option>Ngultrum (BTN)</option>
+      <option>US Dollars (USD)</option>
+      <option>Euro (EUR)</option>
+      <option>British Pound (GBP)</option>
+      <option>Indian Rupee (INR)</option>
+      <option>Japanese Yen (JPY)</option>
+    </select>
+
+    <label for="payment">Payment Method</label>
+
+    <select id="payment">
+      <option>Credit Card</option>
+      <option>Debit Card</option>
+      <option>Bank App</option>
+      <option>Mobile Wallet</option>
+    </select>
+
+    <button class="donate-button" onclick="thankYou()">
+      Donate Now
+    </button>
+
+    <p id="donate-message" style="margin-top:15px;"></p>
+
+  </div>
+
+  <div id="about" class="page">
+
+    <h2>About</h2>
+
+    <p>
+      EqualVoice is a school project website about women's rights and gender equality.
+      I created it to show that everyone deserves respect and equal opportunities.
+    </p>
+
+  </div>
+
+  <div id="contact" class="page">
+
+    <h2>Contact</h2>
+
+    <p>
+      If you want to learn more or support my website, you can email/contact me
+    </p>
+
+    <a class="email" href="mailto:fishcore631@gmail.com">
+      Send Email
+    </a>
+
+  </div>
+
+  <script>
+
+    function showPage(pageId) {
+
+      const pages = document.querySelectorAll('.page');
+
+      for (let i = 0; i < pages.length; i++) {
+        pages[i].classList.remove('active');
+      }
+
+      document.getElementById(pageId).classList.add('active');
+
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    }
+
+    function thankYou() {
+
+      const amount = document.getElementById('amount').value;
+      const currency = document.getElementById('currency').value;
+      const message = document.getElementById('donate-message');
+
+      if (amount === '' || Number(amount) <= 0) {
+
+        message.textContent =
+          'Please enter a valid amount.';
+
+        return;
+      }
+
+      message.textContent =
+        'Thank you for donating ʚɞ ' +
+        amount + ' ' + currency;
+    }
+
+    function submitStory() {
+
+      const name =
+        document.getElementById('story-name').value;
+
+      const story =
+        document.getElementById('story-text').value;
+
+      const message =
+        document.getElementById('story-message');
+
+      const storiesContainer =
+        document.getElementById('stories-container');
+
+      if (name.trim() === '' || story.trim() === '') {
+
+        message.textContent =
+          'Please fill in all fields.';
+
+        return;
+      }
+
+      const storyCard =
+        document.createElement('div');
+
+      storyCard.classList.add('card');
+
+      storyCard.innerHTML = `
+        <h3>${name}</h3>
+        <p>${story}</p>
+      `;
+
+      storiesContainer.prepend(storyCard);
+
+      message.textContent =
+        'Thank you, ' +
+        name +
+        '! Your story has been shared. ꒰ঌ ໒꒱';
+
+      document.getElementById('story-name').value = '';
+      document.getElementById('story-text').value = '';
+
+      setTimeout(() => {
+
+        showPage('stories');
+
+      }, 1000);
+    }
+
+  </script>
+
+</body>
+</html>
